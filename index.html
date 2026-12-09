@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Load</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f5f7;color:#17202a}
+header{background:#111827;color:white;padding:22px}
+header h1{margin:0;color:#fbbf24}
+header p{margin-bottom:0}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:white;padding:18px;border-radius:14px;margin:15px 0;box-shadow:0 2px 10px #ddd}
+h2{margin-top:0}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#fbbf24;border:0;padding:14px;border-radius:9px;font-weight:bold;width:100%;font-size:16px}
+nav{display:flex;gap:8px;margin:15px 0}
+nav button{background:#1f2937;color:white;font-size:13px;padding:12px 5px}
+nav button.active{background:#fbbf24;color:#111}
+.panel{display:none}
+.panel.active{display:block}
+footer{text-align:center;padding:25px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>🚚 APNA LOAD</h1>
+<p>Your Goods. Our Responsibility.</p>
+</header>
+<main>
+<nav>
+<button class="active" onclick="show('customer',this)">Customer</button>
+<button onclick="show('driver',this)">Driver</button>
+<button onclick="show('admin',this)">Admin</button>
+</nav>
+
+<section id="customer" class="panel active">
+<div class="card">
+<h2>Book Your Vehicle</h2>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Mobile Number" type="tel">
+<input id="pickup" placeholder="Pickup Location">
+<input id="drop" placeholder="Drop Location">
+<select id="vehicle">
+<option>Mini Truck</option>
+<option>Pickup Truck</option>
+<option>Tata Ace</option>
+<option>14 Feet Truck</option>
+<option>17 Feet Truck</option>
+</select>
+<button onclick="book()">Book Now</button>
+<p id="result"></p>
+</div>
+</section>
+
+<section id="driver" class="panel">
+<div class="card">
+<h2>Driver Panel</h2>
+<input placeholder="Driver Name" id="driverName">
+<input placeholder="Mobile Number" id="driverPhone">
+<input placeholder="Vehicle Number" id="vehicleNo">
+<button onclick="driverRegister()">Register as Driver</button>
+<p id="driverResult"></p>
+</div>
+</section>
+
+<section id="admin" class="panel">
+<div class="card">
+<h2>Admin Dashboard</h2>
+<p>Total Bookings: <b id="total">0</b></p>
+<div id="bookings">No bookings yet.</div>
+</div>
+</section>
+</main>
+<footer>© 2026 Apna Load | All Rights Reserved</footer>
+
+<script>
+let orders=[];
+function show(id,btn){
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+}
+function book(){
+let n=name.value,p=phone.value,a=pickup.value,b=drop.value,v=vehicle.value;
+if(!n||!p||!a||!b){alert('Please fill all details');return;}
+let order={n,p,a,b,v};
+orders.push(order);
+result.innerText='Booking request received! Booking ID: AL'+orders.length;
+total.innerText=orders.length;
+bookings.innerHTML=orders.map((o,i)=>`<p>AL${i+1} | ${o.n} | ${o.a} to ${o.b} | ${o.v}</p>`).join('');
+}
+function driverRegister(){
+if(!driverName.value||!driverPhone.value||!vehicleNo.value){alert('Fill all details');return;}
+driverResult.innerText='Driver registration details submitted!';
+}
+</script>
+</body>
+</html>
